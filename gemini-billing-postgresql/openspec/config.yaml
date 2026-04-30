@@ -1,0 +1,57 @@
+schema: spec-driven
+
+context: |
+
+  Domain: Cloud Billing Platform — AWS deployment using a Composite/Component
+  Terraform pattern and GitOps.
+
+  Tech Stack:
+    - Cloud: AWS
+    - Infrastructure: Terraform, RDS, EFS, EKS
+    - Orchestration: Kubernetes, Helm, ArgoCD
+    - Languages: Bash, Python, GitHub Actions
+
+  Architectural Patterns:
+    - Pattern: Terraform Composite and Component module pattern.
+    - Data Lookups: ALL data lookups must be performed in Composite (parent) modules.
+    - Variable Passing: Component (child) modules must receive values as explicit input
+      variables. Component modules MUST NOT contain data source lookups.
+    - Platform Dependencies: Networking (VPC/Subnets), KMS keys, and S3 logging buckets
+      are platform-provided. Do not recreate.
+    - Resource Labels: Terraform resource labels MUST be descriptive of the resource's
+      function or technology. The generic label `this` MUST NOT be used. Use lowercase
+      identifiers that reflect what the resource is (e.g., `postgresql`, `subnet_group`,
+      `ingress_sg`). This applies to all new and modified resources across all modules.
+
+  Environment & Security:
+    - Support: All modules must handle Non-Production and Production logic.
+    - Features: Support configurable settings for observability, logging, and security
+      (encryption at rest/transit, IAM roles).
+
+  Naming Taxonomy (Least to Most Specific):
+    Pattern: <appname><delimiter><component_name><delimiter><environment><delimiter><identifier>
+
+    | Parameter      | Description                                      | Examples           |
+    |----------------|--------------------------------------------------|--------------------|
+    | appname        | Application alias                                | sqd, guac          |
+    | component_name | Cloud component alias                            | db, asg, bknd      |
+    | environment    | Service tier                                     | uat, dev, prd, tst |
+    | identifier     | Unique build ID (e.g., CF_BRANCH / CF_BUILD_ID)  | feat-123, bld-99   |
+
+    Rules:
+    - Delimiters: Use [- _ . /] based on AWS service limits.
+    - Resource Naming: Avoid resource class suffixes (e.g., do NOT use '-sg' or '-role').
+    - Edge Cases: Truncate names for length-limited services (e.g., ELB 32-char limit)
+      using: substring(0, length(name) > 32 ? 32 : length(name)).
+    - Tagging: Always apply full, untruncated tags even if the resource name is truncated.
+
+  Testing & Validation Standards:
+    - Documentation: Comprehensive README.md required at the root and within every module.
+    - Infrastructure: `terraform fmt`, `terraform validate`, and `terraform test`
+      (all tests must pass).
+    - Security: Checkov for static analysis.
+    - Data/Scripting: `jq` (JSON), `yq` (YAML), and `shellcheck` for all Bash scripts.
+
+  Deployment Pattern:
+    - Strategy: GitOps via ArgoCD and Helm.
+    - Automation: Bash/Python for CI/CD utility scripting.

@@ -1,0 +1,24 @@
+app_name    = "sqd"
+environment = "prod"
+identifier  = "bld-01"
+
+vpc_name        = "platform-prod-vpc"
+kms_key_alias   = "alias/platform-rds-prod"
+log_bucket_name = "platform-rds-logs-prod"
+
+engine_version = "15.4"
+
+# ARN of the primary RDS instance to replicate
+primary_db_instance_arn = "arn:aws:rds:us-east-1:123456789012:db:sqd-db-prod-bld-01"
+
+replica_instance_class = "db.t3.medium"
+allocated_storage      = 100
+
+app_security_group_ids = [
+  "sg-0123456789abcdef0",
+]
+
+tags = {
+  CostCenter = "engineering"
+  Purpose    = "read-replica"
+}

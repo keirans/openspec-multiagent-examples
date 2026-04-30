@@ -1,0 +1,18 @@
+app_name   = "sqd"
+identifier = "feat-456"
+
+vpc_name        = "platform-nonprod-vpc"
+kms_key_alias   = "alias/platform-rds-nonprod"
+log_bucket_name = "platform-rds-logs-nonprod"
+
+db_name  = "appdb"
+username = "dbadmin"
+
+app_security_group_ids = [
+  "sg-0123456789abcdef0",
+]
+
+tags = {
+  CostCenter = "engineering"
+  Purpose    = "ha-testing"
+}

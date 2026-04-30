@@ -1,0 +1,24 @@
+app_name   = "sqd"
+identifier = "bld-01"
+
+vpc_name             = "platform-prod-vpc"
+kms_key_alias        = "alias/platform-rds-prod"
+log_bucket_name      = "platform-rds-logs-prod"
+monitoring_role_name = "rds-enhanced-monitoring"
+
+instance_class        = "db.r6g.large"
+allocated_storage     = 100
+max_allocated_storage = 500
+
+db_name  = "appdb"
+username = "dbadmin"
+
+app_security_group_ids = [
+  "sg-0123456789abcdef0",
+]
+
+tags = {
+  CostCenter  = "engineering"
+  Team        = "platform"
+  Environment = "prod"
+}
